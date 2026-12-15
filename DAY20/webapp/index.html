@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Registration Form</title>
+</head>
+<body>
+	<h2>Registration Form</h2>
+
+	<form action="Register" method="post">
+		Name: <input type="text" name="name" required> <br><br>
+
+		Email: <input type="email" name="email" required> <br><br>
+
+		Address: <br>
+		<textarea name="address" rows="4" cols="30" required></textarea> <br><br>
+
+		Phone number: <input type="tel" name="phoneNumber" pattern="[0-9]{10}" maxlength="10" required> <br><br>
+
+		<input type="submit" value="Register">
+	</form>
+</body>
+</html>
