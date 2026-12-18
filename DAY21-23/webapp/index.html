@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="card">
+        <h2>Student Login</h2>
+
+        <div id="message" class="message"></div>
+
+        <form action="login" method="post">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@college.edu" required> <br><br>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required><br><br>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="link-text">New student? <a href="register.html">Register here</a></p>
+    </div>
+
+    <script>
+        var params = new URLSearchParams(window.location.search);
+        var msg = params.get("msg");
+        var left = params.get("left");
+        var box = document.getElementById("message");
+
+        var texts = {
+            wrongpass:   ["error", "Wrong password. " + left + " attempt(s) remaining."],
+            blocked:     ["error", "Your account is blocked. Please contact admin."],
+            registered:  ["success", "Registration successful! Please login."],
+            loggedout:   ["info", "You have been logged out."],
+            empty:       ["error", "Please enter email and password."],
+            servererror: ["error", "Something went wrong. Please try again later."]
+        };
+
+        if (msg && texts[msg]) {
+            box.className = "message " + texts[msg][0];
+            box.textContent = texts[msg][1];      // textContent keeps it XSS-safe
+            box.style.display = "block";
+        }
+    </script>
+</body>
+</html>
